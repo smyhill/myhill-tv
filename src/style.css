@@ -1,0 +1,486 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    600 16px "IBM Plex Mono",
+    monospace;
+  background: #0c0d11;
+  color: #f8eed4;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+}
+main {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at 50% 41%,
+    #363a44,
+    #14161d 61%,
+    #090a0e
+  );
+  padding: 12px 0 20px;
+}
+.case {
+  width: 100%;
+  padding: 2.4% 3.5% 2%;
+  container-type: inline-size;
+  border-radius: 5% / 6%;
+  background: linear-gradient(
+    123deg,
+    #555963,
+    #363941 30%,
+    #292c33 80%,
+    #303239
+  );
+  box-shadow:
+    inset 1px 3px 3px #ffffff47,
+    inset -2px -5px 4px #0006,
+    0 7px #1b1d22,
+    0 27px 44px #000c,
+    0 0 90px #5361851a;
+}
+main {
+  grid-template-columns: min(96vw, 110dvh, 1150px);
+}
+main.full {
+  grid-template-columns: min(100vw, 116dvh);
+  padding: 0;
+}
+.full .case {
+  padding: 1% 2%;
+}
+main:has(.steps) {
+  grid-template-columns: min(96vw, 101dvh, 1150px);
+}
+.rim {
+  background: linear-gradient(#111217, #1d1f25);
+  padding: 2.1%;
+  border-radius: 6% / 8%;
+  box-shadow:
+    0 1px #fff5,
+    inset 0 3px 4px #08090c;
+}
+.glass {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: 5.5% / 7.5%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background: #091216;
+}
+.glass:after,
+.tune,
+.program {
+  position: absolute;
+  inset: 0;
+}
+.glass:after {
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(124deg, #fff1, transparent 28%),
+    repeating-linear-gradient(#0000 0 2px, #02051112 2px 3px);
+  box-shadow:
+    inset 0 0 4cqw #0006,
+    inset 0 0 1cqw #0005;
+  border-radius: inherit;
+}
+.tune {
+  background: #090a0d;
+  animation: switch 0.95s steps(1) forwards;
+  pointer-events: none;
+}
+.tune b {
+  position: absolute;
+  top: 17%;
+  right: 5%;
+  font: 600 7cqw "IBM Plex Mono";
+  color: #b5ff98;
+  text-shadow: 2px 2px #122713;
+}
+@keyframes switch {
+  11% {
+    background: transparent;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tune {
+    display: none;
+  }
+}
+.controls,
+.steps,
+.brand,
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.controls {
+  gap: 1.25cqw;
+  padding: 2.8cqw 1cqw 1cqw;
+}
+.brand {
+  font: bold 3.25cqw Courier;
+  letter-spacing: -0.05em;
+  text-shadow:
+    -1px 0 #d26032,
+    1px 1px #2860ae;
+  gap: 2cqw;
+}
+.brand i {
+  width: 1.3cqw;
+  aspect-ratio: 1;
+  background: #ff9a4b;
+  border-radius: 50%;
+  box-shadow:
+    0 0 10px #ff6a20,
+    0 0 20px #fa6921;
+}
+.speaker {
+  flex: 1;
+  height: 5cqw;
+  margin: 0 2cqw 0 0.8cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    #111218 0 0.44cqw,
+    #21232a 0.5cqw 0.64cqw,
+    #656872 0.68cqw 0.78cqw,
+    transparent 0.8cqw 1.3cqw
+  );
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: inherit;
+}
+.controls button,
+.steps button,
+dialog header button {
+  background: linear-gradient(#50535a, #313339);
+  box-shadow:
+    inset 0 1px #ffffff52,
+    0 2px 1px #101116;
+  border: 2px solid #191b20;
+  border-radius: 7px;
+  text-transform: uppercase;
+  width: 11cqw;
+  min-height: max(44px, 6.5cqw);
+  font-size: max(12px, 2.2cqw);
+  padding: 0;
+}
+button:hover {
+  filter: brightness(1.23);
+}
+button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffc45d;
+  outline-offset: 2px;
+}
+.steps {
+  margin: 2cqw 1cqw 0;
+  font-size: max(12px, 2cqw);
+  color: #ffd185;
+}
+.steps button {
+  min-width: 54px;
+}
+.sr {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+dialog {
+  width: min(94vw, 560px);
+  background: #101c36;
+  color: #ffda85;
+  border: 2px solid;
+  padding: 20px;
+  max-height: 90dvh;
+}
+dialog::backdrop {
+  background: #080910c9;
+}
+dialog header {
+  font-size: 1.35rem;
+}
+dialog header button {
+  width: 72px;
+  font-size: 14px;
+  min-height: 44px;
+}
+article {
+  display: flex;
+  border-top: 1px solid #516486;
+}
+article button {
+  background: #162849;
+  text-align: left;
+  color: #bbe5ff;
+  border: none;
+  padding: 12px;
+  font-size: 0.86rem;
+}
+article button:first-child {
+  flex: 1;
+}
+article button[aria-current="true"] {
+  box-shadow: inset 4px 0 #ffce62;
+  background: #203e77;
+}
+article strong {
+  color: #fff8db;
+  font-size: 1rem;
+}
+a {
+  color: inherit;
+}
+footer {
+  margin-top: 1em;
+  font-size: 0.9rem;
+}
+@media (max-width: 600px), (max-height: 520px) {
+  main,
+  main:has(.steps) {
+    grid-template-columns: 100%;
+  }
+  .case {
+    padding: 2%;
+    border-radius: 16px;
+  }
+  .rim {
+    padding: 1.35%;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .controls button {
+    width: 100%;
+    font-size: clamp(11px, 3.6cqw, 16px);
+  }
+  .brand {
+    font-size: 5cqw;
+    grid-column: span 2;
+    justify-content: start;
+  }
+  .speaker {
+    grid-column: span 2;
+    margin: 0;
+  }
+  .glass:after {
+    background: none;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  main,
+  main.full {
+    grid-template-columns: min(98vw, 166dvh);
+    padding: 0;
+  }
+  main:has(.steps) {
+    grid-template-columns: min(98vw, calc(158dvh - 70px));
+    padding: 0;
+  }
+  .case {
+    display: grid;
+    grid-template-columns: 1fr 25%;
+    gap: 1.5%;
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+  }
+  .speaker,
+  .brand {
+    grid-column: span 2;
+  }
+  .controls button {
+    font-size: 12px;
+  }
+  .steps {
+    grid-column: span 2;
+    margin: 0;
+  }
+}
+
+.controls .sound {
+  width: max(44px, 6.5cqw);
+  display: grid;
+  place-content: center;
+}
+.sound[aria-pressed="true"],
+.controls button[aria-pressed="true"] {
+  color: #ffcb72;
+}
+@media (max-width: 600px), (max-height: 520px) {
+  .controls .sound {
+    justify-self: end;
+    width: 100%;
+  }
+}
+
+.music {
+  padding: 0.6em 0 1em;
+  color: #dbeaf9;
+}
+.music div + div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.music button {
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: #233b66;
+  border: 1px solid #657b9a;
+  color: #ffe4a2;
+  min-height: 44px;
+}
+.music input {
+  accent-color: #ffce62;
+  width: 40%;
+  flex: 1;
+  min-width: 50px;
+}
+dialog footer {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+dialog article button + button {
+  font-size: 12px;
+  padding: 6px;
+  color: #ffdb94;
+}
+@media (max-width: 420px) {
+  dialog {
+    padding: 14px;
+  }
+  dialog p,
+  dialog footer {
+    font-size: 13px;
+  }
+  article strong {
+    font-size: 14px;
+  }
+  article button {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 601px) and (min-height: 521px) {
+  .full .case {
+    padding: 1% 1.4%;
+  }
+  .full .rim {
+    padding: 1%;
+  }
+}
+
+@media (min-width: 601px) and (max-height: 640px) and (min-height: 521px) {
+  main {
+    grid-template-columns: min(96vw, 106dvh);
+  }
+  main:has(.steps) {
+    grid-template-columns: min(96vw, 94dvh);
+  }
+}
+@media (max-width: 330px) {
+  .controls {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .brand {
+    grid-column: span 1;
+  }
+  .speaker {
+    grid-column: span 2;
+  }
+  .steps {
+    font-size: 10px;
+  }
+}
+dialog {
+  background: linear-gradient(#12264b, #091630);
+  border: 1px solid #eabd61;
+  border-radius: 7px;
+  box-shadow: 0 15px 80px #000b;
+}
+dialog header {
+  font-weight: bold;
+  letter-spacing: 0.06em;
+}
+dialog header button {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+dialog p {
+  color: #cce4fb;
+  line-height: 1.5;
+}
+dialog article button {
+  line-height: 1.6;
+}
+dialog article button:hover {
+  background: #1d407e;
+}
+dialog article button:first-child[aria-current="true"] strong {
+  color: #ffd473;
+}
+dialog article button + button {
+  min-width: 72px;
+  text-align: center;
+}
+dialog input[readonly] {
+  width: 100%;
+  padding: 0.6em;
+  color: #fff6d4;
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tune {
+    display: block;
+    background: transparent;
+    animation: quiet 1s steps(1) forwards;
+  }
+}
+@keyframes quiet {
+  100% {
+    visibility: hidden;
+  }
+}
+.standby {
+  display: grid;
+  place-items: center;
+  background: #152035;
+  color: #ffedbd;
+  font-size: 6cqw;
+}
+dialog article button {
+  padding-block: 9px;
+  line-height: 1.5;
+}
+dialog p {
+  margin-block: 0.65em;
+}
+dialog .music {
+  padding-block: 0.2em 0.75em;
+}

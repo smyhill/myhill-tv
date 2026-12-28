@@ -1,0 +1,224 @@
+.council,
+.signal,
+.lot {
+  font-size: 3cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4.5cqw 5cqw;
+}
+.council {
+  background:
+    repeating-linear-gradient(0deg, #0015501f 0 2px, transparent 2px 5px),
+    radial-gradient(#335cb9, #0d2873);
+  color: #fff5cd;
+}
+.council > header,
+.council > footer,
+.signal > header,
+.signal > footer,
+.lot header,
+.lot footer {
+  width: 100%;
+  margin: 0;
+  text-transform: uppercase;
+}
+.council > header,
+.council > footer {
+  border-bottom: 0.3cqw solid;
+  padding-bottom: 1cqw;
+}
+.council > footer {
+  border: 0;
+  border-top: 0.3cqw solid;
+  padding: 1cqw 0 0;
+}
+.bulletin {
+  text-align: center;
+}
+.bulletin h1 {
+  font: bold 10cqw Georgia;
+  letter-spacing: -0.06em;
+  margin: 1.5cqw 0;
+  text-shadow: 0.4cqw 0.5cqw #0a215c;
+}
+.seal {
+  padding: 10%;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  border: 0.8cqw double;
+  outline: 0.2cqw dashed;
+  outline-offset: 0.35cqw;
+  display: grid;
+  place-items: center;
+}
+.seal svg {
+  width: 100%;
+}
+.bulletin .seal {
+  width: 19cqw;
+  margin: auto;
+  padding: 2.3cqw;
+}
+.sheet,
+.decoded {
+  position: relative;
+  transform: rotate(-1deg);
+}
+.paper {
+  background: radial-gradient(#fffadf, #e8dcae);
+  color: #123174;
+  width: 76cqw;
+  height: 45cqw;
+  padding: 3.3cqw 4cqw;
+  box-shadow: 0.8cqw 1.2cqw #05163966;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.paper header {
+  justify-content: start;
+  gap: 2.5cqw;
+  text-transform: uppercase;
+  border-bottom: 0.4cqw solid;
+  padding-bottom: 1.5cqw;
+  letter-spacing: 0.08em;
+}
+.paper .seal {
+  width: 6cqw;
+  padding: 0.45cqw;
+}
+.file {
+  font-size: 3.25cqw;
+}
+.paper h2 {
+  font: 700 6.65cqw/1 "Barlow Condensed";
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+.plan {
+  display: flex;
+  position: relative;
+  border-top: 0.35cqw solid;
+}
+.plan span {
+  width: 8%;
+  text-align: center;
+  font-size: 2.95cqw;
+  padding: 3cqw 0 1cqw;
+  border-left: 0.25cqw solid;
+}
+.plan span:last-of-type {
+  border-right: 0.25cqw solid;
+}
+.plan svg {
+  width: 4cqw;
+}
+.plan i {
+  position: absolute;
+  top: -1cqw;
+  width: 9cqw;
+  height: 11cqw;
+  transform: rotate(17deg);
+  border: 0.48cqw solid #b2381a;
+  border-radius: 50%;
+}
+.scene2 {
+  transform: scale(1.08) rotate(1deg);
+}
+.scene2 i {
+  box-shadow: 0.4cqw -0.5cqw #b2381a;
+}
+.scene2:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -10cqw;
+  width: 17cqw;
+  height: 2.6cqw;
+  background: linear-gradient(90deg, #8b2113 6%, #edb576 6% 22%, #cc431d 22%);
+  transform: rotate(27deg);
+  clip-path: polygon(0 50%, 22% 0, 100% 0, 100% 100%, 22% 100%);
+}
+.stampInk {
+  position: absolute;
+  right: 10%;
+  bottom: 13%;
+  border: 0.85cqw double;
+  color: #a62918;
+  padding: 1cqw;
+  transform: rotate(-12deg);
+  background: #eee1b8ed;
+  font-size: 4.6cqw;
+  text-transform: uppercase;
+}
+.comment {
+  padding: 5cqw;
+  transform: rotate(0.8deg);
+}
+.comment h2 {
+  font-size: 5.8cqw;
+}
+.signal {
+  background: radial-gradient(#103829, #031610 75%);
+  color: #92ffad;
+  text-shadow: 0 0 1cqw #63ff8b8a;
+}
+.scope {
+  width: 100%;
+  filter: drop-shadow(0 0 4px #41ff79);
+}
+.signal > footer {
+  color: #cbff9a;
+  justify-content: center;
+  letter-spacing: 0.06em;
+}
+.lock {
+  position: absolute;
+  top: 23%;
+  background: #041d13ed;
+  text-align: center;
+  padding: 3cqw 7cqw;
+  border: 1px solid;
+  font-size: 4cqw;
+}
+.lock svg {
+  display: block;
+  margin: 0 auto 2cqw;
+  width: 17cqw;
+}
+.decoded {
+  box-shadow:
+    0 0 4cqw #48fc8980,
+    1.2cqw -0.4cqw #6adfb6a1,
+    -1cqw 0.7cqw #65ad67;
+  text-shadow: none;
+}
+.lot {
+  background: #100f1a;
+  color: #ffefd0;
+  text-shadow: 1px 2px 3px black;
+}
+.lot > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: -1;
+}
+.lot header,
+.lot footer {
+  background: #0809199e;
+  padding: 0.7cqw 1.3cqw;
+}
+.lot {
+  isolation: isolate;
+}
+.lot footer,
+.signal footer,
+.council footer {
+  font-size: 3cqw;
+}
+.plan i {
+  right: -1%;
+}

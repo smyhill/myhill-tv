@@ -1,0 +1,165 @@
+.local {
+  display: grid;
+  grid-template-rows: 14% 54% 11% 21%;
+  background: radial-gradient(
+    ellipse at 30% 40%,
+    #215ac4,
+    #12377e 55%,
+    #0b1846
+  );
+  font-size: 2.85cqw;
+  text-transform: uppercase;
+  color: #fff8e4;
+}
+.local > * {
+  padding: 0 5cqw;
+}
+.local header,
+.local aside {
+  background: #07143590;
+}
+.local header {
+  border-bottom: 0.55cqw solid #ffca55;
+}
+.local em {
+  font: italic 900 4.6cqw Arial;
+  letter-spacing: -0.05em;
+  text-transform: none;
+  color: #ffcd60;
+}
+.local section {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5cqw;
+}
+.sky {
+  position: absolute;
+  right: 4%;
+  width: 30%;
+  top: 11%;
+}
+.kicker {
+  font: bold 3.7cqw Arial;
+  color: #b9f0ff;
+  letter-spacing: 0.03em;
+}
+.big,
+.condition,
+.local footer {
+  font: bold 12.5cqw/0.99 Arial;
+  text-transform: none;
+  letter-spacing: -0.05em;
+  text-shadow: 0.42cqw 0.6cqw #091635;
+}
+.big {
+  max-width: 65%;
+  font-size: 11cqw;
+}
+.smaller {
+  font-size: 6.8cqw;
+}
+.condition {
+  font-size: 4.1cqw;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-shadow: 0 0.22cqw #091635;
+  max-width: 66%;
+}
+.local aside {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #e3f2ff;
+  font-size: 2.55cqw;
+}
+.local footer {
+  margin: 0;
+  background: linear-gradient(#ffdc78, #efb344);
+  color: #092356;
+  font-size: 4.45cqw;
+  text-shadow: none;
+}
+.local small,
+.stamp,
+.local strong {
+  display: block;
+  font: 600 2.45cqw/1.4 "IBM Plex Mono";
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.local strong {
+  font-size: 3.5cqw;
+}
+.stamp {
+  text-align: right;
+  font-size: 2.12cqw;
+}
+.hours {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  font-size: 2.95cqw;
+}
+.hours > div {
+  width: 32%;
+}
+.hours .sky {
+  position: static;
+  width: 15cqw;
+  display: block;
+  margin: auto;
+}
+.hours b {
+  display: block;
+  font: bold 6cqw Arial;
+}
+.hours span {
+  white-space: nowrap;
+  font-size: 2.7cqw;
+}
+@container (max-width:480px) {
+  .local aside {
+    font-size: 3cqw;
+  }
+  .local aside span {
+    font-size: 2.55cqw;
+  }
+  .condition,
+  .kicker {
+    font-size: 4.5cqw;
+  }
+  .local em {
+    font-size: 5cqw;
+  }
+  .stamp {
+    font-size: 2.5cqw;
+  }
+  .hours {
+    font-size: 3.35cqw;
+  }
+}
+.long {
+  font-size: 3.15cqw;
+}
+.local section {
+  min-height: 0;
+}
+.local aside {
+  gap: 0.8cqw;
+}
+.local aside span {
+  white-space: nowrap;
+}
+@container (max-width:480px) {
+  .local .stamp {
+    font-size: 2.23cqw;
+  }
+  .local strong {
+    font-size: 3.1cqw;
+  }
+  .hours span {
+    font-size: 2.75cqw;
+  }
+}

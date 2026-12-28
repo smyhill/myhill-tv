@@ -1,0 +1,37 @@
+{
+  "name": "myhill-tv",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite --host 127.0.0.1 --port 5186 --strictPort",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "wrangler pages dev dist --ip 127.0.0.1 --port 8788 --compatibility-date 2025-10-01",
+    "test:browser": "node tests/browser.mjs && node tests/time.mjs && node tests/layout.mjs && node tests/failure.mjs && node --experimental-strip-types tests/media.mjs && node tests/music.mjs",
+    "format": "prettier --write src scripts tests functions vite.config.ts index.html tsconfig.json"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/fraunces": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "private": true
+}
