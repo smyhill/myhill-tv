@@ -1,6 +1,6 @@
 # Myhill TV
 
-One set, five stations. Open [the local preview](http://127.0.0.1:8788/). Start with the weather and press CH +. For a different way in, press CH −.
+One set, five stations. Watch at [tv.myhill.net](https://tv.myhill.net/), or open [the local preview](http://127.0.0.1:8788/). Start with the weather and press CH +. For a different way in, press CH −.
 
 ## Run it on this Mac
 

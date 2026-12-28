@@ -1,6 +1,6 @@
 # Myhill TV publishing notes
 
-**Local only.** Simon’s approval is required before any public preview, repository push, media release, deployment or DNS change. Treat a hosting preview as public.
+Simon approved the first public deployment and the TV DNS record. Treat a hosting preview as public and obtain specific open-web clearance for any new PixelCam images.
 
 ## A new six-shot episode
 
@@ -16,10 +16,20 @@ node scripts/prepare.mjs same-tree /absolute/path/to/cleared-copies
 5. Run `npm run build`, inspect `dist`, then review a minute on 08 in `npm run preview`. Check every image with Hold and Next, including phone crops and Guide descriptions. Verify in Network that no journal, storage origin or original is requested. The empty list runs the two illustrated shorts. With entries, the minute chooses an episode in manifest order.
 6. For withdrawal remove the entry and its six derivatives. Rebuild, arrange an approved replacement deployment, purge affected caches and check earlier previews and build URLs. Public copies may have been saved elsewhere.
 
-## Release plan for approval
+## Production releases
 
-- Recheck current DNS, certificate constraints, Cloudflare settings and the intended project owner before release. Record the previous state of just the tv record. Preserve the apex, nameservers, mail, simon and pixelcam.
-- After approval create a dedicated Cloudflare Pages project using the reviewed source. Use Node 24, npm run build, output dist and the root functions directory. Verify the include rule for /api/weather. Review preview access before connecting Git or uploading. Never use a development server as public hosting.
-- Test the approved hosting URL for HTTPS, all direct links, private-window discovery, weather recovery, opt-in music and touch on a real phone. Confirm the local browser inventory matches the reviewed build.
-- Add tv.myhill.net to that Pages project’s custom domains first. With separate DNS approval, create only the tv CNAME at Porkbun using the precise hostname assigned by Pages. Stop if an existing record conflicts.
-- Check HTTPS, weather, sibling hosts and mail DNS again. Roll back a release to the prior reviewed build. For first-launch rollback restore the saved tv record state before detaching the custom domain.
+The `myhill-tv` Cloudflare Pages project uses Direct Upload from this Git repository. Its production branch is `main` and its compatibility date is `2025-10-01`. Porkbun serves the single `tv.myhill.net` CNAME pointing to `myhill-tv.pages.dev`. Normal releases reuse that record.
+
+Run from the project root after verifying the intended commit locally.
+
+```sh
+npm ci
+npm run build
+TZ=UTC npm test
+TZ=America/New_York npm test
+npx wrangler pages deploy dist --project-name myhill-tv --branch main --commit-hash "$(git rev-parse HEAD)" --commit-dirty=false
+```
+
+The upload includes the root `functions` directory. Routing dispatches `/api/weather` to the NWS forecast function and `/music/*` to the MP3 byte-range handler. On the production domain, verify the certificate, all five station links, live weather, music start and a two-byte MP3 request that returns HTTP 206. Check discovery and rotation on a phone.
+
+Roll back an app release through the Cloudflare Pages production deployment history. If the custom domain itself needs to be retired, restore only the `tv` record before detaching the domain from Pages.
