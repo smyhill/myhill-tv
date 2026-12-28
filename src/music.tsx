@@ -1,36 +1,38 @@
 import { useRef, useState, useEffect } from "react";
-import { zone } from "./station";
-const tracks = [
-  "Morning Traffic",
-  "Sunshower",
-  "Porch Light",
-  "Quiet Hours",
-  "Window Seat",
-  "Clear to the West",
-  "After the Last Train",
-  "Porch Swing at Midnight",
-];
-export function rotation(t: number) {
-  const h = Number(
-    new Intl.DateTimeFormat("en-US", {
-      timeZone: zone,
-      hourCycle: "h23",
-      hour: "numeric",
-    }).format(t),
-  );
-  return h >= 20 || h < 7 ? [2, 3, 6, 7, 1] : [0, 1, 4, 2, 5, 6, 7, 3];
+import { rotation, tracks, type Mix } from "./tracks";
+const key = "myhill-tv.audio.v1";
+
+function preferences() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(key) || "{}");
+    const mix: Mix = raw.mix === "late" || raw.mix === "all" ? raw.mix : "auto";
+    const volume = Number.isFinite(raw.volume)
+      ? Math.min(1, Math.max(0, raw.volume))
+      : 0.6;
+    return { mix, volume };
+  } catch {
+    return { mix: "auto" as const, volume: 0.6 };
+  }
 }
 export function useMusic(local: boolean, at: () => number) {
   const player = useRef<HTMLAudioElement>(null);
   const [on, set] = useState(false);
   const [error, report] = useState(false);
   const [index, track] = useState(-1);
-  const [volume, adjust] = useState(0.6);
+  const [settings, setSettings] = useState(preferences);
+  const { mix, volume } = settings;
+  function adjust(change: Partial<typeof settings>) {
+    const next = { ...settings, ...change };
+    setSettings(next);
+    try {
+      localStorage.setItem(key, JSON.stringify(next));
+    } catch {}
+  }
   const cursor = useRef(0);
   function play(next = false) {
     const a = player.current!;
     if (next || index < 0 || a.error || a.ended) {
-      const order = rotation(at());
+      const order = rotation(at(), mix);
       let id = order[cursor.current++ % order.length];
       if (id === index) id = order[cursor.current++ % order.length];
       a.src = "/music/" + id + ".mp3";
@@ -75,11 +77,60 @@ export function useMusic(local: boolean, at: () => number) {
     }
     a.pause();
   }, [local, on, volume]);
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
+    const session = navigator.mediaSession;
+    const active = local && index >= 0;
+    session.metadata =
+      active && typeof MediaMetadata !== "undefined"
+        ? new MediaMetadata({
+            title: tracks[index],
+            artist: "Retro LocalCast",
+            album: "Myhill TV",
+          })
+        : null;
+    session.playbackState = active ? (on ? "playing" : "paused") : "none";
+    const actions: [MediaSessionAction, MediaSessionActionHandler][] = [
+      [
+        "play",
+        () => {
+          play();
+          set(true);
+        },
+      ],
+      ["pause", () => set(false)],
+      [
+        "nexttrack",
+        () => {
+          play(true);
+          set(true);
+        },
+      ],
+    ];
+    for (const [action, handler] of actions) {
+      try {
+        session.setActionHandler(action, active ? handler : null);
+      } catch {}
+    }
+    return () => {
+      for (const [action] of actions) {
+        try {
+          session.setActionHandler(action, null);
+        } catch {}
+      }
+    };
+  }, [local, index, on, settings]);
+
   return {
     button: (
       <>
         <audio
           ref={player}
+          preload="none"
+          onError={() => {
+            report(true);
+            set(false);
+          }}
           onEnded={() => {
             if (local && on) play(true);
           }}
@@ -134,9 +185,23 @@ export function useMusic(local: boolean, at: () => number) {
             max="1"
             step=".01"
             value={volume}
-            onChange={(e) => adjust(e.target.valueAsNumber)}
+            onChange={(e) => adjust({ volume: e.target.valueAsNumber })}
           />
         </div>
+        <label className="mix">
+          Music selection{" "}
+          <select
+            value={mix}
+            onChange={(e) => {
+              cursor.current = 0;
+              adjust({ mix: e.target.value as Mix });
+            }}
+          >
+            <option value="auto">Station schedule</option>
+            <option value="all">All tracks</option>
+            <option value="late">Late night</option>
+          </select>
+        </label>
       </div>
     ),
   };

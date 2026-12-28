@@ -222,3 +222,83 @@
 .plan i {
   right: -1%;
 }
+.council {
+  background:
+    repeating-linear-gradient(0deg, #0015501b 0 2px, transparent 2px 5px),
+    radial-gradient(at 52% 37%, #395eaa, #162f6f 65%, #10224f);
+}
+.council .paper {
+  background:
+    repeating-linear-gradient(90deg, #31240406 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 43% 41%, #fff8dc 25%, #e5d3a6 80%, #cbb783);
+  box-shadow:
+    0.8cqw 1.1cqw 1.8cqw #02091d99,
+    0 0 0 0.2cqw #faedc59c;
+}
+.signal {
+  background: radial-gradient(
+    ellipse at 50% 44%,
+    #124a36,
+    #041c14 64%,
+    #020e0a
+  );
+}
+.lot .camera-id {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+}
+.lot .camera-id:before {
+  content: "";
+  width: 0.9cqw;
+  height: 0.9cqw;
+  border-radius: 50%;
+  background: #ee7548;
+  box-shadow: 0 0 0.9cqw #e96744;
+}
+.council .addendum {
+  transform: rotate(-0.65deg);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #f8efceee 0 4.8cqw,
+      #99a7a090 4.8cqw 4.92cqw
+    ),
+    #e9deb8;
+}
+.addendum h2 {
+  font-size: 5.1cqw;
+  line-height: 1.05;
+}
+.addendum small {
+  align-self: end;
+  text-transform: uppercase;
+}
+.operator {
+  position: absolute;
+  inset: 27% 10% auto;
+  border: 0.28cqw solid #94ffab;
+  background: #051b12f2;
+  color: #c9ffcb;
+  box-shadow: 0 0 2cqw #64d98e75;
+  padding: 2.5cqw;
+}
+.operator div {
+  font-size: 3.1cqw;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid #469164;
+  padding-bottom: 1cqw;
+}
+.operator p {
+  font-size: 4.55cqw;
+  line-height: 1.17;
+  margin: 1.8cqw 0 0;
+}
+.lot.infrared > svg {
+  filter: grayscale(1) contrast(1.06) brightness(1.22) sepia(0.13)
+    hue-rotate(63deg);
+}
+.lot.infrared .camera-id:before {
+  background: #a6eac2;
+  box-shadow: 0 0 1cqw #83e6ac;
+}

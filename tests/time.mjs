@@ -22,7 +22,7 @@ try {
   await click("CH −");
   assert.match(await text(), /Midnight/);
   await p.clock.fastForward(310000);
-  assert.match(await text(), /Routine patrol/i);
+  assert.match(await text(), /Routine patrol|A change in the weather/i);
   await click("CH +");
   for (const ch of ["17", "22", "73"]) {
     for (const sec of [7, 29, 54]) {
@@ -93,7 +93,9 @@ try {
   );
   await fresh.evaluate(() => {
     for (let i = 0; i < 8; i++)
-      document.querySelectorAll(".controls button")[2].click();
+      [...document.querySelectorAll(".controls button")]
+        .find((el) => el.textContent === "CH +")
+        .click();
   });
   await fresh.waitForTimeout(260);
   assert.equal(n, 1);

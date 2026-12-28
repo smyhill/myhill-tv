@@ -484,3 +484,287 @@ dialog p {
 dialog .music {
   padding-block: 0.2em 0.75em;
 }
+/* Light from the tube colors the cabinet and the room. */
+main {
+  --spill: #5a99ff;
+  --spill-dim: #10243d;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    var(--spill-dim),
+    #121417 55%,
+    #090a0e 92%
+  );
+}
+main[data-channel="08"] {
+  --spill: #7ddaae;
+  --spill-dim: #173a33;
+}
+main[data-channel="17"] {
+  --spill: #8c9bff;
+  --spill-dim: #262843;
+}
+main[data-channel="22"] {
+  --spill: #ed9964;
+  --spill-dim: #3b2724;
+}
+main[data-channel="73"] {
+  --spill: #76e0a1;
+  --spill-dim: #19392f;
+}
+.case {
+  background:
+    repeating-linear-gradient(
+      104deg,
+      #ffffff04 0 1px,
+      #00000003 1px 3px,
+      transparent 3px 6px
+    ),
+    linear-gradient(
+      148deg,
+      #636267 0%,
+      #393a40 16%,
+      #323238 42%,
+      #2b2c32 72%,
+      #393b41
+    );
+  box-shadow:
+    inset 0 1px #b4aeb1,
+    inset 0 2px 4px #ffffff56,
+    inset 0 -2px 4px #000a,
+    0 1px #6e6768,
+    0 8px #1b1c22,
+    0 24px 46px #000d,
+    0 0 110px color-mix(in srgb, var(--spill), transparent 87%);
+}
+.rim {
+  background: linear-gradient(#111114, #242329 70%, #131419);
+  box-shadow:
+    0 1px #fff4,
+    0 -1px #08090a,
+    inset 0 2px 5px #050609;
+}
+.glass {
+  box-shadow:
+    0 0 15px color-mix(in srgb, var(--spill), transparent 76%),
+    0 0 0 1px #020201;
+}
+.glass:after {
+  background:
+    linear-gradient(142deg, #ffffff19, transparent 24%),
+    repeating-linear-gradient(#0000 0 3px, #00071e14 3px 4px);
+  box-shadow:
+    inset 0 1px 2px #fff4,
+    inset 0 0 5cqw #0009,
+    inset 0 0 1cqw #000a;
+  z-index: 3;
+}
+.tune {
+  z-index: 4;
+}
+.controls .indicator {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: max(44px, 7.6cqw);
+  border-radius: 4px;
+  color: #f8a84e;
+  background: #261b14;
+  background-image:
+    linear-gradient(165deg, #fff1, transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0 3px, #0003 3px 4px);
+  border-color: #241d1a;
+  box-shadow:
+    inset 0 0 10px #080605,
+    0 1px #8d74706e;
+  text-shadow: 0 0 7px #ff8c32a6;
+  font-size: max(18px, 3.5cqw);
+}
+.controls .indicator[aria-pressed="true"] {
+  color: #ffd18a;
+  box-shadow:
+    inset 0 0 10px #080605,
+    0 1px #8d74706e,
+    0 0 5px #ffbd8d50;
+}
+.on-screen-info {
+  position: absolute;
+  bottom: 5%;
+  right: 5%;
+  z-index: 2;
+  background: #071417ec;
+  color: #c5ffd6;
+  border: 1px solid #91e7b097;
+  padding: 1.2cqw 1.8cqw;
+  text-shadow: 0 0 8px #77fb9c91;
+  font-size: 3.1cqw;
+}
+.on-screen-info span {
+  font-size: 2.6cqw;
+  color: #fff0bd;
+}
+.speaker {
+  background: repeating-linear-gradient(
+    90deg,
+    #16151a 0 0.45cqw,
+    #09090c 0.45cqw 0.56cqw,
+    #2f2f34 0.56cqw 0.66cqw,
+    #69696a 0.66cqw 0.76cqw,
+    transparent 0.76cqw 1.3cqw
+  );
+  border-radius: 1px;
+  box-shadow: 0 1px #fff2;
+  margin-inline: 0;
+}
+.brand {
+  color: #fff4dc;
+  text-shadow:
+    -1px 0 #bd5837,
+    1px 1px #5178ae;
+}
+.controls button {
+  background: linear-gradient(#606066, #36363e 62%, #2a2a31);
+  box-shadow:
+    inset 0 1px #ffffff55,
+    inset 0 -2px #15161a,
+    0 2px 1px #111118;
+}
+.guide-tools,
+.notes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px;
+}
+.guide-tools button,
+.notes-actions button {
+  background: #233b66;
+  color: #ffe4a2;
+  border: 1px solid #657b9a;
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+.hour-table {
+  overflow: auto;
+  max-height: 50dvh;
+}
+.hour-table table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #dbebfa;
+  font-size: 0.84rem;
+}
+.hour-table thead {
+  position: sticky;
+  top: 0;
+  background: #14284b;
+  color: #ffd586;
+}
+.hour-table th,
+.hour-table td {
+  text-align: left;
+  padding: 9px 6px;
+  border-bottom: 1px solid #7994b946;
+}
+.hour-table th small {
+  display: block;
+  color: #adc2d8;
+  font-size: 0.7em;
+}
+.hour-table th:first-child,
+.hour-table td:nth-child(2) {
+  white-space: nowrap;
+}
+.walk-note {
+  background: #233b66;
+  padding: 10px;
+}
+.dossier {
+  background: #f3e8cc;
+  color: #273359;
+  margin: 10px 0 16px;
+  padding: 14px;
+  border-left: 4px solid #ce884e;
+}
+.dossier header {
+  font-size: 0.82rem;
+  border-bottom: 1px dashed #9b8d73;
+  padding-bottom: 8px;
+}
+.dossier h3 {
+  margin: 10px 0;
+  font-size: 1.25rem;
+  color: #263052;
+}
+.observation {
+  margin: 9px 0;
+  font-size: 0.8rem;
+}
+.dossier p {
+  color: #34394d;
+  margin-top: 4px;
+}
+.dossier aside {
+  font-size: 0.8rem;
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid #a98257;
+  background: #e6d6b5;
+}
+@media (max-width: 600px), (max-height: 520px) {
+  .controls .indicator {
+    width: 100%;
+    order: -1;
+  }
+  .brand {
+    order: -3;
+    grid-column: span 2;
+  }
+  .speaker {
+    order: -2;
+    grid-column: span 1;
+  }
+  .controls .sound {
+    order: -1;
+  }
+  .glass:after {
+    background: none;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .controls .indicator {
+    order: 0;
+  }
+  .controls .sound {
+    order: 0;
+  }
+  .speaker {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 330px) {
+  .brand {
+    grid-column: span 1;
+  }
+  .speaker {
+    grid-column: span 2;
+  }
+}
+.mix {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 0.84rem;
+  gap: 12px;
+}
+.mix select {
+  font: inherit;
+  min-height: 34px;
+  background: #172a4b;
+  color: #ffe8b8;
+  border: 1px solid #657b9a;
+  border-radius: 4px;
+  padding: 3px 6px;
+}

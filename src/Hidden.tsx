@@ -1,4 +1,4 @@
-import { file, type Case } from "./story";
+import { file, addendum, operatorLog, lateCopy, type Case } from "./story";
 import { time } from "./station";
 import { Lot } from "./Lot";
 import "./hidden.css";
@@ -42,7 +42,7 @@ export function Agenda({ item }: { item: Case }) {
     </div>
   );
 }
-function Council({ item, i }: { item: Case; i: number }) {
+function Council({ item, i, t }: { item: Case; i: number; t: number }) {
   return (
     <div className="program council">
       <header>
@@ -52,6 +52,18 @@ function Council({ item, i }: { item: Case; i: number }) {
         <div className="bulletin">
           <Seal />
           <h1>Lower Tuesday</h1>Town Council　/　{item.date}
+        </div>
+      ) : i === 5 && lateCopy(t) ? (
+        <div className="paper addendum">
+          <header>
+            <Seal />
+            Office of the Clerk
+          </header>
+          <div className="file">
+            {item.code} · {item.date}
+          </div>
+          <h2>{addendum(item)}</h2>
+          <small>For inclusion in the minutes</small>
         </div>
       ) : i === 3 ? (
         <div className="paper comment">
@@ -120,6 +132,7 @@ function Scope({ i, t }: { i: number; t: number }) {
   );
 }
 function Signal({ item, i, t }: { item: Case; i: number; t: number }) {
+  const log = i === 5 && lateCopy(t);
   return (
     <div className="program signal">
       <header>
@@ -133,6 +146,12 @@ function Signal({ item, i, t }: { item: Case; i: number; t: number }) {
       ) : (
         <>
           <Scope i={i} t={t} />
+          {log && (
+            <div className="operator">
+              <div>OPERATOR LOG　/　{file(t).code}</div>
+              <p>{operatorLog(file(t))}</p>
+            </div>
+          )}
           {i === 2 && (
             <div className="lock">
               <Fork />
@@ -151,7 +170,9 @@ function Signal({ item, i, t }: { item: Case; i: number; t: number }) {
             "Date lock　 /　+1 day",
             "Decoded　 /　Tomorrow, Lot B",
             item.code + " · " + item.title,
-            "Source　 /　Bay 13　 ▂▃▇",
+            log
+              ? "Local log · Incoming carrier holding"
+              : "Source　 /　Bay 13　 ▂▃▇",
           ][i]
         }
       </footer>
@@ -161,7 +182,7 @@ function Signal({ item, i, t }: { item: Case; i: number; t: number }) {
 export function Hidden({ id, i, t }: { id: string; i: number; t: number }) {
   const item = file(t, id === "73" ? 1 : 0);
   return id === "17" ? (
-    <Council item={item} i={i} />
+    <Council item={item} i={i} t={t} />
   ) : id === "22" ? (
     <Lot item={item} t={t} i={i} />
   ) : (

@@ -12,12 +12,14 @@ import {
   read,
   remember,
   time,
-  short,
   type Station,
 } from "./station";
 import { Local } from "./Local";
-import { episode } from "./episodes";
-import { Pixel, descriptions } from "./Pixel";
+import { Pixel } from "./Pixel";
+import { lateCopy } from "./story";
+import { pixelListing } from "./shorts";
+import { FieldNotes, observation, useFieldNotes } from "./fieldNotes";
+import { ForecastDesk } from "./ForecastDesk";
 import type { Feed } from "./weather";
 
 const params = new URLSearchParams(location.search);
@@ -32,11 +34,13 @@ const url = (s: Station) => location.origin + "/?ch=" + s.id;
 type Snapshot = { t: number; data?: Feed; failed: boolean; waiting?: boolean };
 function listing(v: Station, t: number) {
   const { title, i } = resolve(v, t);
+  if (i === 5 && lateCopy(t)) {
+    if (v.id === "17") return "Clerk’s addendum";
+    if (v.id === "22") return "Infrared survey";
+    if (v.id === "73") return "Operator’s log";
+  }
   if (v.id !== "08") return title;
-  const ep = episode(t);
-  if (!i)
-    return short(t) === "12:00 AM" ? "The Midnight Shift" : "The Sniff Report";
-  return ep?.frames[i - 1]?.alt || title;
+  return pixelListing(t, i);
 }
 function TV() {
   const [s, select] = useState(
@@ -50,17 +54,48 @@ function TV() {
     reduced.matches ? { t: live, data, failed, waiting: !data } : null,
   );
   const [guide, open] = useState<Snapshot | null>(null);
+  const [desk, setDesk] = useState<Snapshot | null>(null);
   const [known, save] = useState(read);
+  const notes = useFieldNotes();
+  const [tab, setTab] = useState<"guide" | "weather" | "notes">("guide");
+  const [overlay, overlayProfile] = useState(false);
   const [rows, list] = useState<string[]>([]);
   const [full, expand] = useState(false);
   const [serial, cut] = useState(0);
   const [copy, message] = useState("");
   const dial = useRef<HTMLDialogElement>(null);
+  const dialogHeading = useRef<HTMLSpanElement>(null);
   const [visible, show] = useState(!document.hidden);
   const frame = held || { t: live, data, failed };
   const { t } = frame;
   const { i, base } = resolve(s, t);
   const due = useRef(0);
+  const viewingForecast = tab === "weather" && !!guide;
+  const forecastRequest = useRef(false);
+  useEffect(() => {
+    const heading = dialogHeading.current;
+    if (heading && dial.current?.open) heading.focus();
+  }, [tab]);
+  useEffect(() => {
+    forecastRequest.current = viewingForecast;
+  }, [viewingForecast]);
+  const clue =
+    guide && rows.includes(s.id)
+      ? observation(s.id, guide.t, resolve(s, guide.t).i)
+      : undefined;
+  const openGuide = (view: typeof tab = "guide") => {
+    message("");
+    list(known);
+    open(frame);
+    setTab(view);
+    dial.current?.showModal();
+  };
+  const saveFrame =
+    clue &&
+    (() => {
+      notes.record(clue);
+      message("Frame saved.");
+    });
   useEffect(() => {
     function visibility() {
       show(!document.hidden);
@@ -89,9 +124,9 @@ function TV() {
   useEffect(() => {
     if (
       !visible ||
-      s.id !== "03" ||
+      (s.id !== "03" && !viewingForecast) ||
       fixture ||
-      (held && !held.waiting) ||
+      (held && !held.waiting && !viewingForecast) ||
       Date.now() < due.current
     )
       return;
@@ -103,6 +138,10 @@ function TV() {
         if (!Array.isArray(d.hours) || !d.hours.length) throw Error();
         setData(d);
         fail(false);
+        if (forecastRequest.current)
+          setDesk(
+            (old) => old && { ...old, data: d, failed: false, waiting: false },
+          );
         hold((old) =>
           old?.waiting
             ? { ...old, data: d, failed: false, waiting: false }
@@ -115,12 +154,14 @@ function TV() {
       })
       .catch(() => {
         fail(true);
+        if (forecastRequest.current)
+          setDesk((old) => old && { ...old, failed: true, waiting: false });
         hold((old) =>
           old?.waiting ? { ...old, failed: true, waiting: false } : old,
         );
         due.current = Date.now() + 60000;
       });
-  }, [live, visible, s, held]);
+  }, [live, visible, s, held, viewingForecast]);
   const discover = useCallback(
     (id: string) =>
       save((old) => (old.includes(id) ? old : remember([...old, id]))),
@@ -159,7 +200,7 @@ function TV() {
     }
   }
   return (
-    <main className={full ? "full" : ""}>
+    <main className={full ? "full" : ""} data-channel={s.id}>
       <section aria-label="Myhill TV" className="case">
         <div className="rim">
           <div className="glass">
@@ -185,6 +226,16 @@ function TV() {
                 />
               )}
             </Broadcast>
+            {overlay && (
+              <div className="on-screen-info">
+                <div>
+                  {s.id} · {s.name}
+                </div>
+                <span>
+                  {held ? "Held" : "On air"} · {time(t)} ET
+                </span>
+              </div>
+            )}
             {serial > 0 && (
               <div className="tune" key={serial} aria-hidden="true">
                 <b>{s.id}</b>
@@ -205,7 +256,17 @@ function TV() {
             <i />
             MYHILL
           </div>
-          <div className="speaker" />
+          <div className="speaker" aria-hidden="true" />
+          <button
+            className="indicator"
+            aria-label={
+              overlay ? "Hide station information" : "Show station information"
+            }
+            aria-pressed={overlay}
+            onClick={() => overlayProfile((old) => !old)}
+          >
+            <span>{s.id}</span>
+          </button>
           {music.button}
           <button onClick={() => surf(-1)}>CH −</button>
           <button onClick={() => surf(1)}>CH +</button>
@@ -218,16 +279,7 @@ function TV() {
           >
             {held ? "Rejoin" : "Hold"}
           </button>
-          <button
-            onClick={() => {
-              message("");
-              list(known);
-              open(frame);
-              dial.current?.showModal();
-            }}
-          >
-            Guide
-          </button>
+          <button onClick={() => openGuide()}>Guide</button>
           <button onClick={fullscreen}>{full ? "Exit" : "Full"}</button>
         </div>
         {held && (
@@ -240,63 +292,129 @@ function TV() {
           {s.id} {s.name}
         </span>
       </section>
-      <dialog aria-label="Program guide" ref={dial} onClose={() => open(null)}>
+      <dialog
+        aria-labelledby="guide-heading"
+        ref={dial}
+        onClose={() => {
+          open(null);
+          setDesk(null);
+        }}
+      >
         <header>
-          MYHILL TV <button onClick={() => dial.current?.close()}>Close</button>
+          <span tabIndex={-1} id="guide-heading" ref={dialogHeading}>
+            {tab === "notes"
+              ? "FIELD NOTES"
+              : tab === "weather"
+                ? "BETHESDA FORECAST"
+                : "MYHILL TV"}
+          </span>
+          <button onClick={() => dial.current?.close()}>Close</button>
         </header>
-        <p>Program guide · {time(guide?.t || 0)} ET</p>
-        {guide && music.panel}
-        {guide &&
-          stations
-            .filter((v) => !v.hidden || rows.includes(v.id))
-            .map((v) => {
-              const cue = resolve(v, guide.t);
-              return (
-                <article key={v.id}>
-                  <button
-                    aria-current={s === v}
-                    onClick={() => {
-                      dial.current?.close();
-                      tune(v);
-                    }}
-                  >
-                    <strong>
-                      {v.id}　{v.name}
-                    </strong>
-                    <br />
-                    {listing(v, guide.t)}
-                    <br />
-                    Next · {listing(v, cue.next)}
-                  </button>
-                  <button
-                    aria-label={"Copy link for " + v.name}
-                    onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(url(v));
-                        message("Copied " + v.id);
-                      } catch {
-                        message(url(v));
-                      }
-                    }}
-                  >
-                    Copy link
-                  </button>
-                </article>
-              );
-            })}
-        {guide && s.id === "08" && (
-          <p>
-            {episode(guide.t)?.title || "Lost and Found · Illustrated short"}
-            <br />
-            {episode(guide.t)?.frames[resolve(s, guide.t).i - 1]?.alt ||
-              descriptions[resolve(s, guide.t).i]}
-          </p>
+        {guide && tab === "guide" && (
+          <>
+            <p>Program guide · {time(guide.t)} ET</p>
+            {music.panel}
+            {guide &&
+              stations
+                .filter((v) => !v.hidden || rows.includes(v.id))
+                .map((v) => {
+                  const cue = resolve(v, guide.t);
+                  return (
+                    <article key={v.id}>
+                      <button
+                        aria-current={s === v}
+                        onClick={() => {
+                          dial.current?.close();
+                          tune(v);
+                        }}
+                      >
+                        <strong>
+                          {v.id}　{v.name}
+                        </strong>
+                        <br />
+                        {listing(v, guide.t)}
+                        <br />
+                        Next · {listing(v, cue.next)}
+                      </button>
+                      <button
+                        aria-label={"Copy link for " + v.name}
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(url(v));
+                            message("Copied " + v.id);
+                          } catch {
+                            message(url(v));
+                          }
+                        }}
+                      >
+                        Copy link
+                      </button>
+                    </article>
+                  );
+                })}
+            <div className="guide-tools">
+              <button
+                onClick={() => {
+                  message("");
+                  setDesk({
+                    t: now(),
+                    data,
+                    failed,
+                    waiting:
+                      !data &&
+                      !fixture &&
+                      (!failed || Date.now() >= due.current),
+                  });
+                  setTab("weather");
+                }}
+              >
+                Hourly forecast
+              </button>
+              {(rows.includes(s.id) || notes.entries.length > 0) && (
+                <button
+                  onClick={() => {
+                    message("");
+                    setTab("notes");
+                  }}
+                >
+                  Field notes
+                </button>
+              )}
+            </div>
+            {s.id === "08" && (
+              <p>{pixelListing(guide.t, resolve(s, guide.t).i)}</p>
+            )}
+            {guide && s.id === "03" && guide.data && (
+              <p>
+                Forecast updated {time(guide.data.sourceUpdatedAt)} ET · Checked{" "}
+                {time(guide.data.fetchedAt)} ET
+              </p>
+            )}
+          </>
         )}
-        {guide && s.id === "03" && guide.data && (
-          <p>
-            Forecast updated {time(guide.data.sourceUpdatedAt)} ET · Checked{" "}
-            {time(guide.data.fetchedAt)} ET
-          </p>
+        {desk && tab === "weather" && (
+          <>
+            <ForecastDesk
+              feed={desk.data}
+              t={desk.t}
+              waiting={!!desk.waiting}
+              failed={desk.failed}
+              sample={!!fixture}
+            />
+            <div className="guide-tools">
+              <button onClick={() => setTab("guide")}>Back to the guide</button>
+            </div>
+          </>
+        )}
+        {guide && tab === "notes" && (
+          <FieldNotes
+            entries={notes.entries}
+            save={saveFrame}
+            tune={() => {
+              message("");
+              setTab("guide");
+            }}
+          />
         )}
         <div role="status">
           {copy.startsWith("http") ? (

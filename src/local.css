@@ -163,3 +163,39 @@
     font-size: 2.75cqw;
   }
 }
+.local {
+  background: radial-gradient(
+    ellipse at 39% 40%,
+    #2a64ca,
+    #153e8d 53%,
+    #101f55
+  );
+}
+.local section:has(.hours) {
+  gap: 1.8cqw;
+}
+.hours .hour-card {
+  padding: 1cqw 1.15cqw;
+  background: linear-gradient(#141f501c, #08184274);
+  border-top: 0.24cqw solid #8ecdf187;
+}
+.hour-card .sky {
+  width: 11cqw;
+}
+.hour-card b {
+  font-size: 6.5cqw;
+  margin-bottom: 0.8cqw;
+}
+.rain-bar {
+  height: 0.55cqw;
+  background: #0008;
+  box-shadow: 0 1px #bbd3ff2a;
+  max-width: 12cqw;
+  margin: 0 auto 0.7cqw;
+}
+.rain-bar i {
+  display: block;
+  height: 100%;
+  background: #86e6ff;
+  box-shadow: 0 0 5px #44d5ff8c;
+}

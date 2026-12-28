@@ -1,17 +1,8 @@
+import { illustrated, relay, pilot } from "./shorts";
 import { useState, useEffect } from "react";
 import { episode } from "./episodes";
 import { short } from "./station";
 import "./pixel.css";
-export const descriptions = [
-  "A low sun over green hills and a tennis ball.",
-  "A red leash arcs over a sidewalk at ankle height.",
-  "A yellow curve peeks out beneath a hedge.",
-  "Through the leaves, a ball is visible by the fence.",
-  "A huge yellow tennis ball wedged beneath the fence.",
-  "Only flattened grass remains.",
-  "A tennis ball fills the lens on the walk home.",
-  "A ball rests on the hill at dusk.",
-];
 const n = (count: number) => Array.from({ length: count }, (_, i) => i);
 export function Ball({ x, y, r }: { x: number; y: number; r: number }) {
   return (
@@ -246,10 +237,21 @@ export function Pixel({ i, t }: { i: number; t: number }) {
     }
   }, [next]);
   const real = ep && ep.frames.some((f) => !broken.includes(f.path));
-  const card = i === 0 || i === 7,
-    night = short(t) === "12:00 AM";
+  const art = real || broken.includes(relay.path) ? pilot : illustrated(t);
+  const card = i === 0 || i === 7;
+  const night = short(t) === "12:00 AM";
+  const relayFrame = art === relay && (!card || !night);
+  const index = i === 0 ? 0 : i === 7 ? 5 : i - 1;
+  const alt = card
+    ? night
+      ? "A crescent moon and a sleeping tennis ball."
+      : art === relay
+        ? art.shots[index][1]
+        : "A low sun over green hills and a tennis ball."
+    : art.shots[index][1];
+
   return (
-    <div className="program pixel">
+    <div className={"program pixel" + (relayFrame && !photo ? " relay" : "")}>
       {photo ? (
         <img
           className="photo"
@@ -257,26 +259,28 @@ export function Pixel({ i, t }: { i: number; t: number }) {
           alt={photo.alt}
           onError={() => mark((old) => [...old, photo.path])}
         />
+      ) : relayFrame ? (
+        <div className="atlas" role="img" aria-label={alt}>
+          <img
+            src={relay.path}
+            alt=""
+            style={{
+              left: -(index % 2) * 100 + "%",
+              top: -Math.floor(index / 2) * 100 + "%",
+            }}
+            onError={() => mark((old) => [...old, relay.path])}
+          />
+        </div>
       ) : (
-        <svg
-          role="img"
-          aria-label={
-            night && card
-              ? "A crescent moon and a sleeping tennis ball."
-              : descriptions[i]
-          }
-          viewBox="0 0 800 600"
-        >
+        <svg role="img" aria-label={alt} viewBox="0 0 800 600">
           {card ? <Park night={night} /> : <Walk i={i} />}
         </svg>
       )}
       <header>
         {card ? "08　 The Pixel Channel" : "08 · Pixel"}
-        <span>
-          {card ? (real ? "From PixelCam" : "Illustrated short") : ""}
-        </span>
+        {card && <span>{real ? "From PixelCam" : "Illustrated short"}</span>}
       </header>
-      {card && (
+      {i === 0 && (
         <div className={"title " + (night ? "night" : "")}>
           <small>The</small>
           {night ? "Midnight" : "Sniff"}
@@ -284,19 +288,22 @@ export function Pixel({ i, t }: { i: number; t: number }) {
           <span>{night ? "Shift" : "Report"}</span>
         </div>
       )}
+      {i === 7 && (
+        <div className="signoff">
+          <small>That’s all for this minute</small>
+          <strong>{real ? ep.title : art.title}</strong>
+        </div>
+      )}
       <footer>
-        {photo
-          ? photo.caption
-          : [
-              real ? ep.title : "Lost and Found · A walk with Pixel",
-              "Routine patrol.",
-              "",
-              "Possible sighting.",
-              "",
-              "",
-              "Recovered.",
-              "Back to Bethesda weather · CH 03",
-            ][i]}
+        {i === 0
+          ? real
+            ? ep.title
+            : art.title
+          : i === 7
+            ? "Back to Bethesda weather · CH 03"
+            : photo
+              ? photo.caption
+              : art.shots[index][0]}
       </footer>
     </div>
   );

@@ -113,10 +113,13 @@ export function Local({
         {h && i === 1 ? (
           <div className="hours">
             {upcoming.slice(0, 3).map((a) => (
-              <div key={a.start}>
+              <div key={a.start} className="hour-card">
                 <span>{label(a.start)}</span>
                 <Sky h={a} />
                 <b>{a.tempF}°</b>
+                <div className="rain-bar" aria-hidden="true">
+                  <i style={{ width: (a.precipPct ?? 0) + "%" }} />
+                </div>
                 {pct(a)} precip
               </div>
             ))}

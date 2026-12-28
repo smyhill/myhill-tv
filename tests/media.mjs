@@ -37,7 +37,12 @@ try {
   manifest.title = "Test episode";
   await mkdir(join(root, "frames"), { recursive: true });
   await mkdir(join(root, "music"));
-  for (let i = 0; i < 8; i++)
+  await mkdir(join(root, "illustrations"));
+  await copyFile(
+    "public/illustrations/puddle-relay.webp",
+    join(root, "illustrations/puddle-relay.webp"),
+  );
+  for (let i = 0; i < 14; i++)
     await writeFile(join(root, "music", i + ".mp3"), "");
   await copyFile("public/_routes.json", join(root, "_routes.json"));
   for (const [i, f] of manifest.frames.entries()) {

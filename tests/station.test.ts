@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { stations, resolve, hour } from "../src/station";
 import { file } from "../src/story";
-import { rotation } from "../src/music";
+import { rotation } from "../src/tracks";
 import { sample } from "./sample";
 import { score, walk } from "../src/weather";
 import { normalize, weather } from "../functions/api/weather";
@@ -29,11 +29,17 @@ describe("station clock", () => {
     ).toEqual([4, 7, 0, 1]);
   });
   it("mellower after eight Eastern until seven", () => {
-    expect(rotation(at)).toEqual([0, 1, 4, 2, 5, 6, 7, 3]);
-    expect(rotation(Date.parse("2026-12-29T01:00Z"))).toEqual([2, 3, 6, 7, 1]);
-    expect(rotation(Date.parse("2026-12-29T11:59Z"))).toEqual([2, 3, 6, 7, 1]);
+    expect(rotation(at)).toEqual([
+      0, 1, 8, 4, 2, 9, 5, 6, 10, 7, 11, 3, 13, 12,
+    ]);
+    expect(rotation(Date.parse("2026-12-29T01:00Z"))).toEqual([
+      2, 3, 10, 6, 12, 7, 11, 13, 1,
+    ]);
+    expect(rotation(Date.parse("2026-12-29T11:59Z"))).toEqual([
+      2, 3, 10, 6, 12, 7, 11, 13, 1,
+    ]);
     expect(rotation(Date.parse("2026-12-29T12:00Z"))).toEqual([
-      0, 1, 4, 2, 5, 6, 7, 3,
+      0, 1, 8, 4, 2, 9, 5, 6, 10, 7, 11, 3, 13, 12,
     ]);
   });
   for (const day of ["2026-12-28", "2026-03-02", "2026-10-26"]) {

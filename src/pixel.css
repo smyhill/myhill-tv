@@ -55,3 +55,57 @@
 .pixel footer {
   font-size: 2.72cqw;
 }
+.atlas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.atlas img {
+  position: absolute;
+  width: 200%;
+  height: 300%;
+  display: block;
+}
+.relay:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    #00180aa0,
+    transparent 25%,
+    transparent 66%,
+    #041b13bd
+  );
+}
+.pixel > header,
+.pixel > footer,
+.pixel .title,
+.pixel .signoff {
+  z-index: 1;
+}
+.relay .title {
+  text-shadow:
+    0.36cqw 0.5cqw #ac4e24,
+    0.6cqw 0.98cqw #e18349,
+    1cqw 1.6cqw #092322;
+}
+.signoff {
+  position: absolute;
+  left: 6%;
+  top: 29%;
+  text-transform: none;
+  text-shadow:
+    0 0.3cqw 0.8cqw #062017,
+    0 0 4cqw #022213;
+}
+.signoff small {
+  display: block;
+  text-transform: uppercase;
+  font-size: 2.6cqw;
+  margin-bottom: 1cqw;
+  letter-spacing: 0.09em;
+}
+.signoff strong {
+  font: italic 900 9cqw Fraunces;
+}

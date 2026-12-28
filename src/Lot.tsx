@@ -1,4 +1,4 @@
-import { file, type Case } from "./story";
+import { file, lateCopy, type Case } from "./story";
 import { time } from "./station";
 import { Ball } from "./Pixel";
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -62,7 +62,9 @@ export function Lot({ item, i, t }: { item: Case; i: number; t: number }) {
     i === 4 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const next = file(t, 1);
   return (
-    <div className="program lot">
+    <div
+      className={"program lot" + (i === 5 && lateCopy(t) ? " infrared" : "")}
+    >
       <svg
         viewBox="0 0 800 600"
         role="img"
@@ -290,7 +292,10 @@ export function Lot({ item, i, t }: { item: Case; i: number; t: number }) {
         <ellipse cx="199" cy="84" rx="39" ry="9" fill="#fff6ae" />
       </svg>
       <header>
-        CAM 02　/　LOT B<span>{item.date}</span>
+        <span className="camera-id">
+          CAM 02 · LOT B{i === 5 && lateCopy(t) ? " · IR" : ""}
+        </span>
+        <span>{item.date}</span>
       </header>
       <footer>
         LOWER TUESDAY<span>{time(t)} ET</span>

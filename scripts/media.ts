@@ -52,7 +52,8 @@ export async function inventory(episodes: Episode[], dir = "public") {
   const expected = [
     ...files,
     "_routes.json",
-    ...Array.from({ length: 8 }, (_, k) => "music/" + k + ".mp3"),
+    "illustrations/puddle-relay.webp",
+    ...Array.from({ length: 14 }, (_, k) => "music/" + k + ".mp3"),
   ];
   assert(lstatSync(dir).isDirectory());
   function visit(path: string): string[] {

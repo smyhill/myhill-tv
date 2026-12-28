@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 const b = await chromium.launch();
 try {
   for (const [at, ids] of [
-    ["2026-12-28T23:59:51Z", [0, 1, 4, 2, 5, 6, 7, 3, 0]],
-    ["2026-12-29T02:00:00Z", [2, 3, 6, 7, 1, 2]],
+    ["2026-12-28T23:59:51Z", [0, 1, 8, 4, 2, 9, 5, 6, 10, 7, 11, 3, 13, 12, 0]],
+    ["2026-12-29T02:00:00Z", [2, 3, 10, 6, 12, 7, 11, 13, 1, 2]],
   ]) {
     const p = await b.newPage();
     p.setDefaultTimeout(4000);
@@ -29,7 +29,7 @@ try {
         );
       }, id);
       const duration = await p.locator("audio").evaluate((a) => a.duration);
-      assert(Math.abs(duration - (id < 4 ? 108 : 120)) < 0.15);
+      assert(Math.abs(duration - (id < 4 ? 108 : id < 8 ? 120 : 116)) < 0.15);
     }
     await p.getByText("Hold", { exact: true }).click();
     await p.getByText("Guide", { exact: true }).click();
