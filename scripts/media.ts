@@ -53,6 +53,7 @@ export async function inventory(episodes: Episode[], dir = "public") {
     ...files,
     "_routes.json",
     "illustrations/puddle-relay.webp",
+    "images/myhill-tv-share.jpg",
     ...Array.from({ length: 14 }, (_, k) => "music/" + k + ".mp3"),
   ];
   assert(lstatSync(dir).isDirectory());

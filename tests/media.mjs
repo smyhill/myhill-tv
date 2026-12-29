@@ -38,6 +38,11 @@ try {
   await mkdir(join(root, "frames"), { recursive: true });
   await mkdir(join(root, "music"));
   await mkdir(join(root, "illustrations"));
+  await mkdir(join(root, "images"));
+  await copyFile(
+    "public/images/myhill-tv-share.jpg",
+    join(root, "images/myhill-tv-share.jpg"),
+  );
   await copyFile(
     "public/illustrations/puddle-relay.webp",
     join(root, "illustrations/puddle-relay.webp"),
